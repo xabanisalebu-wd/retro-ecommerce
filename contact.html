@@ -1,0 +1,172 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TYCN STUDIOS — Retro Arcade e-Ecommerce website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet"/>
+    
+    <!-- Bootstrap/CSS -->
+     <!-- Bootstrap/CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <link href="assets/css/styles.css" rel="stylesheet" />
+
+    <meta name="description" content="Retro arcade-inspired T-shirts from the 90s–2000s. Neon, pixel art, synthwave, glitch aesthetics."/>
+    <meta property="og:title" content="TYCN STUDIOS — Retro Arcade Tees" />
+    <meta property="og:description" content="Neon pixel apparel with arcade cabinet energy."/>
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://picsum.photos/seed/tycn/1200/630"/>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark navbar-expand-lg sticky-top"
+      style="background: linear-gradient(90deg, var(--accent-2), var(--accent-2));backdrop-filter: blur(8px);">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="landing.html">
+          <span class="logo-text">TYCN</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <button class="btn btn-outline-light position-relative" data-bs-toggle="offcanvas"
+                data-bs-target="#cartCanvas">Cart<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  data-cart-count>0</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+  </head>
+  <body>
+   
+
+    <!-- Contact -->
+    <section class="container py-5">
+      <h1 class="h3 glitch" data-text="Say GG">Contact</h1>
+      <div class="row g-4 mt-2">
+        <div class="col-md-7">
+          <form class="d-grid gap-3">
+            <div>
+              <label class="xs mb-1">Name</label>
+              <input type="text" class="form-control input-pixel" placeholder="Player 1"/>
+            </div>
+
+            <div>
+              <label class="xs mb-1">Email</label>
+              <input type="email" class="form-control input-pixel" placeholder="you@domain"/>
+            </div>
+            <div>
+              <label class="xs mb-1">Message</label>
+              <textarea rows="5" class="form-control textarea-pixel" placeholder="Your quest..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-neon">Send</button>
+              <a class="btn btn-outline-light" target="_blank"
+                href="https://wa.me/27621234567">Message on WhatsApp</a>
+            </div>
+            <div class="xs">Prefer WhatsApp? Orders finalize there anyway—fastest response.
+            </div>
+          </form>
+        </div>
+
+        <div class="col-md-5">
+          <div class="p-4 crt rounded-3" style="background: rgba(255, 255, 255, 0.04)">
+            <div class="fw-bold mb-2">Social</div>
+            <ul class="list-unstyled m-0">
+              <li class="mb-2"><a href="#">Instagram</a></li>
+              <li class="mb-2"><a href="#">TikTok</a></li>
+              <li class="mb-2"><a href="#">X</a></li>
+            </ul>
+            <div class="fw-bold mt-4 mb-2">Support hours</div>
+            <div class="xs">Mon–Fri: 09:00–17:00 SAST</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+    <!-- Offcanvas Cart -->
+    <div class="offcanvas offcanvas-end crt" tabindex="-1" id="cartCanvas">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">Your Cart</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas">
+          </button>
+        </div>
+  
+        <div class="offcanvas-body">
+          <div id="cartList"></div>
+          <div class="d-flex justify-content-between mt-3">
+            <div class="fw-bold">Total:</div>
+            <div id="cartTotal">R 0.00</div>
+          </div>
+  
+          <div class="d-grid gap-2 mt-4">
+            <button class="btn btn-neon" data-checkout-wa> Checkout via WhatsApp </button>
+            <button class="btn btn-outline-light" data-cart-clear> Clear cart</button>
+          </div>
+          <div class="mt-3 xs">We finalize orders in WhatsApp chat and confirm secure payment options with you.
+          </div>
+        </div>
+      </div>
+
+    <!--Game Over -->
+    <section class="hero crt">
+        <div class="container text-center py-5"
+          style="min-height: 72vh; display: grid; place-items: center">
+          <div>
+            <div class="glow-text display-5 mb-3">GAME OVER</div>
+            <p class="xs mb-4">
+              <span class="blink">INSERT COIN</span>
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+              <a href="index.html" class="btn btn-neon btn-lg">RESTART</a>
+            </div>
+          </div>
+        </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TYCUN STUDIO",
+    "url": "https://example.com/",
+    "logo": "https://picsum.photos/seed/tycunlogo/256/256",
+    "sameAs": [
+      "https://instagram.com/tycunstudio",
+      "https://twitter.com/tycunstudio"
+    ]
+  }
+</script>

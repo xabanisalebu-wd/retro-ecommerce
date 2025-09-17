@@ -1,0 +1,25 @@
+TYCUN Prompt
+
+Using the image given as a refference. Build a modern, visually engaging e-commerce website for a brand that sells T-shirts inspired by retro arcade games from the 1990s to 2000s. Site Name: TYCUN STUDIO Style & Aesthetic: Neon colors, pixel art, 8-bit and 16-bit design elements, synthwave/vaporwave backgrounds, glitch effects, and arcade cabinet-style UI elements. Think "Tron meets Street Fighter meets MTV 1987 meets King of fighters meets pacman." Pages to include: Home – Eye-catching hero section with scrolling arcade animation, featured products, and a "Start Shopping" button. Shop – Grid layout of T-shirts with hover effects; filters for categories like "Space Games," "Fighting Games," "Platformers," etc. About – Brand story focusing on nostalgia, creativity, and love for classic gaming culture. Contact – Simple form with pixel-styled UI and social media links. After a user has selected an item. the check out button must send them to a WhatsApp number where they can place an order via WhatsApp. Key Features: Mobile-optimized design Mobile responsive design SEO Shopping cart & secure checkout Newsletter sign-up with a retro-styled pop-up Animated elements (e.g. blinking "INSERT COIN" text, scrolling starfields, CRT-style flicker) Use bootstrap framework
+
+Copilot
+TYCUN STUDIO — retro arcade e-commerce site (Bootstrap)
+Below is a complete, modern, mobile-first Bootstrap site that nails the neon, synthwave, pixel-art vibe while keeping UX crisp. It includes Home, Shop, About, and Contact pages; a persistent cart (localStorage), WhatsApp checkout, SEO, newsletter pop-up, and animated retro effects (starfield, CRT flicker, glitch, and blinking “INSERT COIN”).
+
+Project structure
+/index.html: Home with hero, featured, newsletter modal
+
+/shop.html: Product grid, filters, hover effects
+
+/about.html: Brand story
+
+/contact.html: Pixel-styled form + social links
+
+/assets/css/styles.css: Theme, animations, CRT/glitch
+
+/assets/js/app.js: Products, cart, filters, WhatsApp checkout, newsletter
+
+/assets/img/: Placeholder for logos/graphics (optional)
+
+Replace the WhatsApp number in app.js with your actual one
+

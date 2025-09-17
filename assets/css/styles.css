@@ -1,0 +1,276 @@
+/* Neon synthwave palette */
+:root {
+  --bg: #111;
+  --bg-2: #120026;
+  --fg: #e8e8f3;
+  --muted: #a6a6bf;
+  --accent: #00f5d4; /* neon cyan */
+  --accent-2: #000000; /* neon RED */
+  --accent-3: #ffb300; /* neon lime */
+  --warn: #ffb300; /* yellow coin */
+  --scanline: rgba(255, 255, 255, 0.04);
+  --grid: #222;
+  --shadow: #ffffff;
+  --accent-4: #a4a4a4;
+  --black: #000;
+  --white: #fff;
+}
+
+/* Base */
+html,
+body {
+  background: #111;
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Press Start 2P", monospace;
+  overflow: scroll;
+}
+
+a,
+.link,
+.btn-link {
+  color: var(--muted);
+}
+
+a:hover {
+  color: var(--fg);
+}
+
+.navbar-brand .logo-text {
+  font-family: "Press Start 2P", monospace;
+  letter-spacing: 1px;
+  color: var(--shadow);
+}
+
+.btn-neon {
+  background: #111;
+  border: none;
+  color: #dbdbdb;
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--shadow), inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.btn-neon:hover {
+  filter: brightness(1.1) saturate(1.1);
+  transform: translateY(-1px);
+  background: #00f5d454;
+  color: #000;
+}
+
+/* CRT + scanlines + flicker */
+.crt {
+  position: relative;
+  isolation: isolate;
+  filter: contrast(1.03) saturate(1.08);
+}
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    var(--scanline) 3px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.flicker {
+  animation: flicker 3.2s infinite steps(60, end);
+}
+@keyframes flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22% {
+    opacity: 0.7;
+  }
+}
+
+/* Glow text effect */
+.glow-text {
+  font-family: "Press Start 2P", monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--accent), 0 0 18px var(--accent),
+    0 0 28px var(--accent);
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 6px var(--accent), 0 0 18px var(--accent),
+      0 0 28px var(--accent);
+  }
+  to {
+    text-shadow: 0 0 12px var(--accent), 0 0 28px var(--accent),
+      0 0 42px var(--accent);
+  }
+}
+
+/* Starfield + grid floor */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes starScroll {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 600px, 0 800px, 0 700px, 0 900px;
+  }
+}
+
+.grid-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 60%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 20px,
+      rgba(128, 41, 217, 0.5) 21px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 30px,
+      rgba(128, 41, 217, 0.5) 31px
+    );
+  transform: perspective(800px) rotateX(65deg);
+  transform-origin: bottom;
+  box-shadow: 0 -20px 80px rgba(128, 41, 217, 0.35) inset;
+}
+
+/* "INSERT COIN" blink */
+.blink {
+  animation: blink 1.1s steps(2, end) infinite;
+  color: var(--warn);
+  text-shadow: 0 0 6px var(--warn), 0 0 16px var(--warn);
+}
+@keyframes blink {
+  50% {
+    opacity: 0.1;
+  }
+}
+
+/* Product cards */
+.product-card.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+.product-card.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 255, 220, 0.15);
+}
+.pixel-frame {
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(
+    from 45deg,
+    rgba(255, 255, 255, 0.06) 0 15deg,
+    transparent 15deg 30deg
+  );
+}
+
+/* Category pills */
+.filter-pill {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--fg);
+}
+.filter-pill.active {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  color: #0a0014;
+  border: none;
+}
+
+/* Offcanvas cart */
+.offcanvas {
+  background: #0a0014;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Form (pixel UI) */
+.input-pixel,
+.textarea-pixel,
+.select-pixel {
+  background: #0d001a;
+  border: 2px solid #2b0057;
+  color: var(--fg);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.input-pixel:focus,
+.textarea-pixel:focus,
+.select-pixel:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.15rem rgba(0, 255, 212, 0.25);
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.footer .logo-text {
+  font-size: 0.9rem;
+}
+
+.list-unstyled .ul {
+  color: var(--fg);
+}
+
+/* Newsletter modal (retro) */
+.modal-content {
+  background: radial-gradient(
+    400px 200px at 50% 0%,
+    rgba(160, 0, 200, 0.08),
+    rgba(0, 0, 0, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--fg);
+}
+
+/* Utilities */
+.xs {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.p-credit {
+    position: relative;
+}

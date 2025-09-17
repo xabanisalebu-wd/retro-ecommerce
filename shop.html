@@ -1,0 +1,183 @@
+<!-- File: shop.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shop — TYCUN STUDIO</title>
+  <!-- includes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop retro arcade T-shirts: space, fighting, platformers, racing, and arcade classics.">
+
+  <!-- Bootstrap/CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"rel="stylesheet"/>
+  <link href="assets/css/styles.css" rel="stylesheet" />
+
+  <meta name="description" content="Retro arcade-inspired T-shirts from the 90s–2000s. Neon, pixel art, synthwave, glitch aesthetics."/>
+  <meta property="og:title" content="TYCN STUDIOS — Retro Arcade Tees" />
+  <meta property="og:description" content="Neon pixel apparel with arcade cabinet energy."/>
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://picsum.photos/seed/tycn/1200/630"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-expand-lg sticky-top" style="background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="main.html">
+        <span class="logo-text">TYCN</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <button class="btn btn-outline-light position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+              Cart
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count>0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<br>
+<br>
+  <!-- Header -->
+ 
+  <!-- Filters -->
+ 
+
+  <!-- Grid -->
+  <section class="container pb-5">
+    <div class="row" id="shopGrid"></div>
+  </section>
+
+  <!-- Product modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content crt">
+        <div class="modal-header">
+          <h5 class="modal-title" data-p-name>Product</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <img class="w-100 rounded-3" data-p-img alt="">
+            </div>
+            <div class="col-md-6">
+              <div class="fw-bold mb-2" data-p-price>R 0.00</div>
+              <p class="mb-3 xs" data-p-desc></p>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="xs mb-1">Size</label>
+                  <select class="form-select select-pixel" data-p-sizes></select>
+                </div>
+                <div class="col-6">
+                  <label class="xs mb-1">Color</label>
+                  <select class="form-select select-pixel" data-p-colors></select>
+                </div>
+              </div>
+              <div class="mt-3">
+                <label class="xs mb-1">Quantity</label>
+                <input type="number" class="form-control input-pixel" value="1" min="1" data-p-qty>
+              </div>
+              <div class="d-grid gap-2 mt-4">
+                <button class="btn btn-neon" data-p-add>Add to cart</button>
+                <button class="btn btn-outline-light" data-checkout-wa>Checkout via WhatsApp</button>
+              </div>
+              <div class="xs mt-2">Orders complete in chat. We confirm secure payment method (EFT/Card on link).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Cart -->
+  <div class="offcanvas offcanvas-end crt" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Your Cart</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartList"></div>
+      <div class="d-flex justify-content-between mt-3">
+        <div class="fw-bold">Total:</div>
+        <div id="cartTotal">R 0.00</div>
+      </div>
+      <div class="d-grid gap-2 mt-4">
+        <button class="btn btn-neon" data-checkout-wa>Checkout via WhatsApp</button>
+        <button class="btn btn-outline-light" data-cart-clear>Clear cart</button>
+      </div>
+      <div class="mt-3 xs">We finalize orders in WhatsApp chat and confirm secure payment options with you.</div>
+    </div>
+  </div>
+
+      <!--Game Over -->
+      <section class="hero crt">
+        <div class="container text-center py-5"
+          style="min-height: 72vh; display: grid; place-items: center">
+          <div>
+            <div class="glow-text display-5 mb-3">GAME OVER</div>
+            <p class="xs mb-4">
+              <span class="blink">INSERT COIN</span>
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+              <a href="index.html" class="btn btn-neon btn-lg">RESTART</a>
+            </div>
+          </div>
+        </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 mt-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="logo-text mb-2">TYCN STUDIO</div>
+              <div class="xs">
+                Retro arcade-inspired apparel engineered for neon nights and pixel days.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="fw-bold mb-2">Explore</div>
+              <ul class="list-unstyled">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+              </ul>
+            </div>
+            <div class="col-md-3">
+              <div class="fw-bold mb-2">Follow</div>
+              <ul class="list-unstyled">
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">TikTok</a></li>
+                <li><a href="#">X</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="xs mt-4">
+            © <span id="year"></span> TYCUN STUDIO. All rights reserved.
+          </div>
+        </div>
+      </footer>
+      </section>
+
+  <!-- Scripts -->
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
